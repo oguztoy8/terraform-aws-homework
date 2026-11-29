@@ -35,10 +35,16 @@ cd /var/www/html
 # Bu klasöre koyulan index.html gibi dosyalar tarayıcıdan görüntülenir.
 
 
-sudo git clone https://github.com/xxx/xxx.git .
+sudo git clone https://github.com/oguztoy8/terraform-aws-homework.git .
 # GitHub üzerindeki alb_site_A reposunu mevcut klasöre indirir.
 # Sondaki nokta "." önemlidir.
 # Bu nokta, repo içeriğini /var/www/html klasörünün içine doğrudan kopyala anlamına gelir.
+
+
+sudo rm -rf /var/www/html/.git /var/www/html/.gitignore /var/www/html/.terraform.lock.hcl /var/www/html/*.tf /var/www/html/*.sh
+# [GÜVENLİK] Repo Terraform kodunu içerdiği için clone sonrası altyapı dosyaları web dizininden silinir.
+# Aksi halde http://<IP>/main.tf ve http://<IP>/.git/ internetten indirilebilirdi.
+# Apache sadece repodaki web içeriğini (varsa index.html vb.) ve durum.txt dosyasını yayınlar.
 
 
 sudo usermod -a -G apache ec2-user
